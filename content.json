@@ -1,0 +1,97 @@
+{
+  "marka": {
+    "isim": "bassdarbuka",
+    "slogan": "Gecenin ritmini biz kurarız.",
+    "altBaslik": "Düğün, kına, nişan, mezuniyet ve özel partiler için profesyonel DJ ekibi",
+    "kurulusYili": "2021"
+  },
+  "hakkimizda": {
+    "baslik": "Bassdarbuka",
+    "paragraf1": "Bassdarbuka'yı tercih ettiğiniz için teşekkür ederiz. Ekibimiz, 2021 yılından bu yana düğün, kına, nişan ve özel etkinliklerde profesyonel müzik hizmetleri sunmaktadır.",
+    "paragraf2": "Her biri alanında uzman sanatçılardan oluşan kadromuzla, etkinliklerinizi unutulmaz bir deneyime dönüştürmeyi hedefliyoruz. Kaliteli ekipman, güçlü sahne performansları ve kusursuz organizasyon anlayışıyla hizmet vermekteyiz.",
+    "istatistikler": [
+      { "sayi": "2021", "etiket": "Kuruluş" },
+      { "sayi": "9", "etiket": "Sanatçı kadromuzda" },
+      { "sayi": "5+", "etiket": "Etkinlik türü" },
+      { "sayi": "1000+", "etiket": "Ağırlanan davet" }
+    ]
+  },
+  "etkinlikTurleri": [
+    "Düğün", "Kına", "Nişan", "Sünnet", "Mezuniyet", "Özel Parti", "After Party"
+  ],
+  "hizmetler": [
+    {
+      "ad": "Premium DJ",
+      "fiyat": 25000,
+      "aciklama": "Bölgenin tanınmış DJ'leri F.R.K.N-26 ve ISOTTO seçenekleriyle sunulan Premium DJ hizmetimiz yüksek performans garantisi verir. Uzun yıllara dayanan tecrübemizle düğününüzü şansa bırakmadan, enerjisi yüksek bir müzik deneyimi yaşatıyoruz."
+    },
+    {
+      "ad": "Premium DJ + Perküsyon",
+      "fiyat": 37000,
+      "aciklama": "Premium DJ performansına ek olarak profesyonel perküsyon sanatçımızın canlı ritimleriyle geceye bambaşka bir enerji katılır. Ritim ve müziğin birleştiği bu sahne, misafirlerinize unutulmaz bir eğlence sunar."
+    },
+    {
+      "ad": "DJ",
+      "fiyat": 15000,
+      "aciklama": "Ekibimizin deneyimli düğün DJ'leri tarafından hazırlanan performans, her tarza ve konsepte uygun müzik seçkisiyle sunulur. Gecenin akışına göre dinamik olarak yönlendirilen playlistler sayesinde eğlence kesintisiz devam eder."
+    },
+    {
+      "ad": "DJ + Perküsyon",
+      "fiyat": 25000,
+      "aciklama": "DJ performansına eşlik eden canlı davul ve darbuka şovu ile misafirlerinizi müziğin ritmine dahil edin. Sahnede etkileşimin ön planda olduğu bu performans, enerjisiyle geceye damgasını vurur."
+    },
+    {
+      "ad": "Kadın DJ",
+      "fiyat": 20000,
+      "aciklama": "Özellikle kadınlara özel etkinliklerde (kına, nişan vb.) tercih edilen Kadın DJ hizmetimiz, modern ve keyifli müzik seçkileriyle zarif bir atmosfer yaratır. Kadın DJ'lerimiz, enerjisiyle organizasyonunuzu kusursuz hale getirir."
+    },
+    {
+      "ad": "Kadın DJ + Kadın Perküsyon",
+      "fiyat": 30000,
+      "aciklama": "Kadın DJ performansına eşlik eden kadın perküsyon sanatçısı ile tamamen kadın enerjisinin hakim olduğu güçlü bir sahne sunuyoruz. Ritmik performanslar ve zarif sahne duruşuyla etkinliğinize özel bir hava katar."
+    },
+    {
+      "ad": "Kapı Karşılama (Trio)",
+      "fiyat": 15000,
+      "aciklama": "Etkinliğinizin başlangıcına özel, 3 kişilik müzik ekibimizle gerçekleştirilen kapı açılış performansı, misafirlerinizi sıcak bir atmosferle karşılar. Klasik ve modern ezgilerin birleştiği bu giriş, davetinize profesyonel bir dokunuş kazandırır."
+    },
+    {
+      "ad": "Canlı Orkestra (6+1)",
+      "fiyat": 130000,
+      "aciklama": "Tamamı profesyonel müzisyenlerden oluşan 6+1 kişilik canlı orkestramız, sahne enerjisi ve repertuvar zenginliğiyle unutulmaz bir gece sunar. Repertuvar, Türkçe ve yabancı pop, arabesk, oyun havaları ve slow parçaları kapsar."
+    },
+    {
+      "ad": "Düğün Koçluğu",
+      "fiyat": 10000,
+      "aciklama": "Düğün koçumuz, etkinliğin başından sonuna kadar tüm süreci sizin adınıza planlar ve yönetir. Şarkı seçimi, kına ve düğün akışı, sahne sıralamaları ve zaman yönetimi gibi tüm detayları organize eder."
+    },
+    {
+      "ad": "Davul-Klarnet",
+      "fiyat": 12000,
+      "aciklama": "Gelin alma, damat çıkarma ve ev önü karşılama gibi düğün öncesi anlarda enerjiyi yükselten profesyonel davul-klarnet ikilimiz, etkinliğe coşkulu bir başlangıç sağlar."
+    },
+    {
+      "ad": "Bando Ekibi",
+      "fiyat": 20000,
+      "aciklama": "Renkli kostümleri, enerjik yürüyüş performansları ve canlı müzikleriyle Bassdarbuka Bando Ekibi, düğün, nişan ve özel etkinliklerinize festival havası katar. Davul, trompet, saksafon, trampet ve tuba enstrümanlarından oluşur."
+    }
+  ],
+  "fiyatNotu": "Fiyatlarımıza ses ve ışık sistemi dahil değildir.",
+  "djKadrosu": [
+    { "sahneAdi": "F.R.K.N-26", "unvan": "Premium DJ", "bio": "Bölgenin tanınmış isimlerinden, yüksek enerjili sahne performansıyla öne çıkan premium DJ." },
+    { "sahneAdi": "ISOTTO", "unvan": "Premium DJ", "bio": "Geniş repertuvarı ve okuma gücüyle her konsepte uyum sağlayan premium DJ." },
+    { "sahneAdi": "DJ 03", "unvan": "Profil bilgisi eklenecek", "bio": "Bu sanatçımızın profil bilgileri yakında eklenecek." },
+    { "sahneAdi": "DJ 04", "unvan": "Profil bilgisi eklenecek", "bio": "Bu sanatçımızın profil bilgileri yakında eklenecek." },
+    { "sahneAdi": "DJ 05", "unvan": "Profil bilgisi eklenecek", "bio": "Bu sanatçımızın profil bilgileri yakında eklenecek." },
+    { "sahneAdi": "DJ 06", "unvan": "Profil bilgisi eklenecek", "bio": "Bu sanatçımızın profil bilgileri yakında eklenecek." },
+    { "sahneAdi": "DJ 07", "unvan": "Profil bilgisi eklenecek", "bio": "Bu sanatçımızın profil bilgileri yakında eklenecek." },
+    { "sahneAdi": "DJ 08", "unvan": "Profil bilgisi eklenecek", "bio": "Bu sanatçımızın profil bilgileri yakında eklenecek." },
+    { "sahneAdi": "DJ 09", "unvan": "Profil bilgisi eklenecek", "bio": "Bu sanatçımızın profil bilgileri yakında eklenecek." }
+  ],
+  "iletisim": {
+    "telefon1": "0506 930 03 26",
+    "telefon2": "0542 834 86 28",
+    "eposta": "bassdarbuka@gmail.com",
+    "instagram": "bassdarbuka"
+  }
+}

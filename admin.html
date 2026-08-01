@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Yönetimi — Bassdarbuka</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="admin-wrap">
+
+  <div class="admin-header">
+    <div>
+      <span class="eyebrow">Site Yönetimi</span>
+      <h1 class="font-display">İçerik Editörü</h1>
+    </div>
+    <div class="admin-actions">
+      <button class="btn btn-ghost" id="importBtn">İçe Aktar (.json)</button>
+      <input type="file" id="importFile" class="download-file-input" accept="application/json">
+      <a class="btn btn-ghost" href="index.html" target="_blank">Siteyi Aç</a>
+      <button class="btn btn-primary" id="saveBtn">Değişiklikleri İndir</button>
+    </div>
+  </div>
+
+  <div class="admin-status" id="statusBox"></div>
+
+  <div class="panel">
+    <h2>Nasıl çalışır?</h2>
+    <p class="hint">
+      Bu panelde yaptığınız her değişiklik önce tarayıcınızda tutulur. Bitirdiğinizde
+      <strong>“Değişiklikleri İndir”</strong> butonuna basın: yeni bir <code>content.json</code>
+      dosyası inecek. Bu dosyayı hosting'inizdeki (FTP / cPanel / GitHub vb.) mevcut
+      <code>content.json</code> dosyasının üzerine yükleyin — site anında güncellenir.
+      Kod bilgisi gerekmez.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h2>Genel Bilgiler</h2>
+    <p class="hint">Ana sayfadaki başlık ve slogan metinleri.</p>
+    <div class="field">
+      <label for="in-slogan">Slogan (hero alt başlığı)</label>
+      <textarea id="in-slogan"></textarea>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Hakkımızda</h2>
+    <div class="field">
+      <label for="in-p1">Paragraf 1</label>
+      <textarea id="in-p1"></textarea>
+    </div>
+    <div class="field">
+      <label for="in-p2">Paragraf 2</label>
+      <textarea id="in-p2"></textarea>
+    </div>
+    <p class="hint" style="margin-top:18px;">İstatistik kutuları (ör. "2021 / Kuruluş")</p>
+    <div id="statList"></div>
+    <button class="btn-add" id="addStat">+ İstatistik ekle</button>
+  </div>
+
+  <div class="panel">
+    <h2>Etkinlik Türleri</h2>
+    <p class="hint">Hero bölümündeki ve teklif formundaki etiketler (Düğün, Kına, Nişan...).</p>
+    <div class="tag-list" id="eventTagList"></div>
+    <div class="tag-add-row">
+      <input type="text" id="newEventTag" placeholder="Yeni etkinlik türü">
+      <button class="btn btn-ghost" id="addEventTag">Ekle</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Hizmetler ve Fiyatlar</h2>
+    <p class="hint">Fiyat listesindeki her satır. Fiyatı sadece rakam olarak girin (TL otomatik eklenir).</p>
+    <div id="serviceList"></div>
+    <button class="btn-add" id="addService">+ Hizmet ekle</button>
+    <div class="field" style="margin-top:18px;">
+      <label for="in-pricenote">Fiyat notu</label>
+      <input type="text" id="in-pricenote">
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>DJ Kadrosu</h2>
+    <p class="hint">9 sanatçının sahne adı, unvanı ve kısa tanıtımı.</p>
+    <div id="djList"></div>
+    <button class="btn-add" id="addDj">+ DJ ekle</button>
+  </div>
+
+  <div class="panel">
+    <h2>İletişim</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="in-tel1">Telefon 1</label>
+        <input type="text" id="in-tel1">
+      </div>
+      <div class="field">
+        <label for="in-tel2">Telefon 2</label>
+        <input type="text" id="in-tel2">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="in-eposta">E-posta</label>
+        <input type="text" id="in-eposta">
+      </div>
+      <div class="field">
+        <label for="in-insta">Instagram kullanıcı adı</label>
+        <input type="text" id="in-insta">
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" id="saveBtnBottom" style="width:100%; padding:16px;">Değişiklikleri İndir (content.json)</button>
+
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
