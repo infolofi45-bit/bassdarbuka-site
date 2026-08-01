@@ -10,14 +10,32 @@
     "paragraf1": "Bassdarbuka'yı tercih ettiğiniz için teşekkür ederiz. Ekibimiz, 2021 yılından bu yana düğün, kına, nişan ve özel etkinliklerde profesyonel müzik hizmetleri sunmaktadır.",
     "paragraf2": "Her biri alanında uzman sanatçılardan oluşan kadromuzla, etkinliklerinizi unutulmaz bir deneyime dönüştürmeyi hedefliyoruz. Kaliteli ekipman, güçlü sahne performansları ve kusursuz organizasyon anlayışıyla hizmet vermekteyiz.",
     "istatistikler": [
-      { "sayi": "2021", "etiket": "Kuruluş" },
-      { "sayi": "9", "etiket": "Sanatçı kadromuzda" },
-      { "sayi": "5+", "etiket": "Etkinlik türü" },
-      { "sayi": "1000+", "etiket": "Ağırlanan davet" }
+      {
+        "sayi": "2021",
+        "etiket": "Kuruluş"
+      },
+      {
+        "sayi": "9",
+        "etiket": "Sanatçı kadromuzda"
+      },
+      {
+        "sayi": "5+",
+        "etiket": "Etkinlik türü"
+      },
+      {
+        "sayi": "1000+",
+        "etiket": "Ağırlanan davet"
+      }
     ]
   },
   "etkinlikTurleri": [
-    "Düğün", "Kına", "Nişan", "Sünnet", "Mezuniyet", "Özel Parti", "After Party"
+    "Düğün",
+    "Kına",
+    "Nişan",
+    "Sünnet",
+    "Mezuniyet",
+    "Özel Parti",
+    "After Party"
   ],
   "hizmetler": [
     {
@@ -81,15 +99,80 @@
     "fiyatlariGoster": false
   },
   "djKadrosu": [
-    { "sahneAdi": "F.R.K.N-26", "slug": "frkn-26", "unvan": "Premium DJ", "bio": "Bölgenin tanınmış isimlerinden, yüksek enerjili sahne performansıyla öne çıkan premium DJ.", "foto": "", "gorseller": [] },
-    { "sahneAdi": "ISOTTO", "slug": "isotto", "unvan": "Premium DJ", "bio": "Geniş repertuvarı ve okuma gücüyle her konsepte uyum sağlayan premium DJ.", "foto": "", "gorseller": [] },
-    { "sahneAdi": "Seyido", "slug": "seyido", "unvan": "DJ", "bio": "Bassdarbuka ekibinin performans kadrosunda yer alan sanatçımız. Profil bilgileri güncellenecek.", "foto": "", "gorseller": [] },
-    { "sahneAdi": "İrem", "slug": "irem", "unvan": "DJ", "bio": "Bassdarbuka ekibinin performans kadrosunda yer alan sanatçımız. Profil bilgileri güncellenecek.", "foto": "", "gorseller": [] },
-    { "sahneAdi": "Doğa", "slug": "doga", "unvan": "DJ", "bio": "Bassdarbuka ekibinin performans kadrosunda yer alan sanatçımız. Profil bilgileri güncellenecek.", "foto": "", "gorseller": [] },
-    { "sahneAdi": "Özge", "slug": "ozge", "unvan": "DJ", "bio": "Bassdarbuka ekibinin performans kadrosunda yer alan sanatçımız. Profil bilgileri güncellenecek.", "foto": "", "gorseller": [] },
-    { "sahneAdi": "Nurkan", "slug": "nurkan", "unvan": "DJ", "bio": "Bassdarbuka ekibinin performans kadrosunda yer alan sanatçımız. Profil bilgileri güncellenecek.", "foto": "", "gorseller": [] },
-    { "sahneAdi": "Osman", "slug": "osman", "unvan": "DJ", "bio": "Bassdarbuka ekibinin performans kadrosunda yer alan sanatçımız. Profil bilgileri güncellenecek.", "foto": "", "gorseller": [] },
-    { "sahneAdi": "Yaprak", "slug": "yaprak", "unvan": "DJ", "bio": "Bassdarbuka ekibinin performans kadrosunda yer alan sanatçımız. Profil bilgileri güncellenecek.", "foto": "", "gorseller": [] }
+    {
+      "sahneAdi": "F.R.K.N-26",
+      "slug": "f-r-k-n-26",
+      "unvan": "Premium DJ",
+      "bio": "Bölgenin tanınmış isimlerinden, yüksek enerjili sahne performansıyla öne çıkan premium DJ.",
+      "foto": "images/F.R.K.N-26.jpeg",
+      "gorseller": [
+        "F.R.K.N-26.jpeg"
+      ]
+    },
+    {
+      "sahneAdi": "ISOTTO",
+      "slug": "isotto",
+      "unvan": "Premium DJ",
+      "bio": "Geniş repertuvarı ve okuma gücüyle her konsepte uyum sağlayan premium DJ.",
+      "foto": "images/isotto.jpeg",
+      "gorseller": []
+    },
+    {
+      "sahneAdi": "Seyido",
+      "slug": "seyido",
+      "unvan": "DJ",
+      "bio": "Bassdarbuka ekibinin performans kadrosunda yer alan sanatçımız. Profil bilgileri güncellenecek.",
+      "foto": "images/seyido.jpeg",
+      "gorseller": []
+    },
+    {
+      "sahneAdi": "İrem",
+      "slug": "irem",
+      "unvan": "DJ",
+      "bio": "Bassdarbuka ekibinin performans kadrosunda yer alan sanatçımız. Profil bilgileri güncellenecek.",
+      "foto": "images/irem.jpg",
+      "gorseller": []
+    },
+    {
+      "sahneAdi": "Doğa",
+      "slug": "doga",
+      "unvan": "DJ",
+      "bio": "Bassdarbuka ekibinin performans kadrosunda yer alan sanatçımız. Profil bilgileri güncellenecek.",
+      "foto": "images/doga.jpg",
+      "gorseller": []
+    },
+    {
+      "sahneAdi": "Özge",
+      "slug": "ozge",
+      "unvan": "DJ",
+      "bio": "Bassdarbuka ekibinin performans kadrosunda yer alan sanatçımız. Profil bilgileri güncellenecek.",
+      "foto": "images/özge.jpg",
+      "gorseller": []
+    },
+    {
+      "sahneAdi": "Nurkan",
+      "slug": "nurkan",
+      "unvan": "DJ",
+      "bio": "Bassdarbuka ekibinin performans kadrosunda yer alan sanatçımız. Profil bilgileri güncellenecek.",
+      "foto": "images/nurkan.jpg",
+      "gorseller": []
+    },
+    {
+      "sahneAdi": "Osman",
+      "slug": "osman",
+      "unvan": "DJ",
+      "bio": "Bassdarbuka ekibinin performans kadrosunda yer alan sanatçımız. Profil bilgileri güncellenecek.",
+      "foto": "images/osman.jpeg",
+      "gorseller": []
+    },
+    {
+      "sahneAdi": "Yaprak",
+      "slug": "yaprak",
+      "unvan": "DJ",
+      "bio": "Bassdarbuka ekibinin performans kadrosunda yer alan sanatçımız. Profil bilgileri güncellenecek.",
+      "foto": "images/yaprak.jpeg",
+      "gorseller": []
+    }
   ],
   "iletisim": {
     "telefon1": "0506 930 03 26",
