@@ -1,34 +1,7 @@
-// Bassdarbuka — site içeriğini content.json'dan okuyup sayfaya basar.
+// Bassdarbuka — content.json'u okuyup sayfaya basar.
 // content.json dosyasını admin.html üzerinden veya elle düzenleyerek
 // site metinlerini, fiyatları ve DJ kadrosunu güncelleyebilirsiniz.
-
-const AVATAR_COLORS = ['#ff2f9e', '#f0b93d', '#b98af0', '#5fd0c9', '#ff8a5c'];
-
-function trPhoneToWa(phone) {
-  const digits = phone.replace(/\D/g, ''); // 0506 930 03 26 -> 05069300326
-  const local = digits.startsWith('0') ? digits.slice(1) : digits;
-  return '90' + local; // Türkiye ülke kodu
-}
-
-function formatTL(n) {
-  return n.toLocaleString('tr-TR') + ' TL';
-}
-
-function initials(name) {
-  return name
-    .split(/[\s.-]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map(w => w[0])
-    .join('')
-    .toUpperCase();
-}
-
-async function loadContent() {
-  const res = await fetch('content.json', { cache: 'no-store' });
-  if (!res.ok) throw new Error('content.json okunamadı');
-  return res.json();
-}
+// Ortak yardımcılar (loadContent, slugify, avatarHtml, vb.) shared.js'de.
 
 function renderHero(data) {
   document.getElementById('heroSub').textContent = data.marka.altBaslik;
@@ -50,17 +23,21 @@ function renderAbout(data) {
 }
 
 function renderServices(data) {
+  const showPrices = !!(data.ayarlar && data.ayarlar.fiyatlariGoster);
   const grid = document.getElementById('svcGrid');
   grid.innerHTML = data.hizmetler.map(h => `
     <div class="svc-card">
       <div class="svc-top">
         <h3>${h.ad}</h3>
-        <span class="svc-price mono">${formatTL(h.fiyat)}</span>
+        ${showPrices ? `<span class="svc-price mono">${formatTL(h.fiyat)}</span>` : ''}
       </div>
       <p>${h.aciklama}</p>
     </div>
   `).join('');
-  document.getElementById('priceNote').textContent = '* ' + data.fiyatNotu;
+
+  const noteEl = document.getElementById('priceNote');
+  noteEl.textContent = showPrices ? ('* ' + data.fiyatNotu) : '';
+  noteEl.style.display = showPrices ? '' : 'none';
 
   // Teklif formundaki etkinlik türü seçenekleri
   const evSelect = document.getElementById('fEvent');
@@ -70,16 +47,18 @@ function renderServices(data) {
 function renderDjGrid(data) {
   const grid = document.getElementById('djGrid');
   grid.innerHTML = data.djKadrosu.map((dj, i) => {
-    const color = AVATAR_COLORS[i % AVATAR_COLORS.length];
+    const color = avatarColor(i);
     const no = String(i + 1).padStart(2, '0');
+    const hasPhoto = !!dj.foto;
     return `
-      <div class="dj-card">
+      <a class="dj-card" href="dj.html?slug=${encodeURIComponent(dj.slug)}">
         <span class="track-no mono">TRACK ${no}</span>
-        <div class="dj-avatar" style="background:${color}">${initials(dj.sahneAdi)}</div>
+        <div class="dj-avatar" style="${hasPhoto ? '' : `background:${color}`}">${avatarHtml(dj)}</div>
         <h3>${dj.sahneAdi}</h3>
         <span class="unvan">${dj.unvan}</span>
         <p>${dj.bio}</p>
-      </div>
+        <span class="dj-more">Profili gör →</span>
+      </a>
     `;
   }).join('');
 }

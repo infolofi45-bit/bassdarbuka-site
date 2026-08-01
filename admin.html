@@ -74,17 +74,28 @@
   <div class="panel">
     <h2>Hizmetler ve Fiyatlar</h2>
     <p class="hint">Fiyat listesindeki her satır. Fiyatı sadece rakam olarak girin (TL otomatik eklenir).</p>
+
+    <label class="toggle-row">
+      <input type="checkbox" id="in-showprices">
+      <span>Fiyatları sitede göster</span>
+    </label>
+    <p class="hint" style="margin-top:-6px;">Kapalıyken sitede sadece hizmet adı ve açıklaması görünür, fiyatlar gizlenir.</p>
+
     <div id="serviceList"></div>
     <button class="btn-add" id="addService">+ Hizmet ekle</button>
     <div class="field" style="margin-top:18px;">
-      <label for="in-pricenote">Fiyat notu</label>
+      <label for="in-pricenote">Fiyat notu <span class="hint" style="display:inline;">(fiyatlar gösterilirken görünür)</span></label>
       <input type="text" id="in-pricenote">
     </div>
   </div>
 
   <div class="panel">
     <h2>DJ Kadrosu</h2>
-    <p class="hint">9 sanatçının sahne adı, unvanı ve kısa tanıtımı.</p>
+    <p class="hint">
+      9 sanatçının sahne adı, unvanı, tanıtımı, profil fotoğrafı ve galeri görselleri.
+      Her DJ'ye tıklandığında bu bilgilerin gösterildiği ayrı bir profil sayfası açılır.
+      Fotoğraf eklenmemiş sanatçılarda baş harfleri gösterilir.
+    </p>
     <div id="djList"></div>
     <button class="btn-add" id="addDj">+ DJ ekle</button>
   </div>
@@ -117,6 +128,7 @@
 
 </div>
 
+<script src="shared.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>

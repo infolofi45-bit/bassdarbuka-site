@@ -3,11 +3,14 @@ BASSDARBUKA — SİTE PAKETİ
 
 İÇİNDEKİLER
 - index.html      → Ana site
-- admin.html       → İçerik yönetim paneli (fiyat, metin, DJ kadrosu düzenleme)
+- dj.html          → Her DJ'nin tıklanınca açılan tekil profil sayfası
+- admin.html       → İçerik yönetim paneli (metin, DJ kadrosu, fotoğraf düzenleme)
 - content.json     → Sitedeki TÜM metin/fiyat/DJ verisi (admin panel bunu düzenler)
 - style.css        → Ana site tasarımı
 - admin.css        → Yönetim paneli tasarımı
+- shared.js        → index.html, dj.html, admin.html'in ortak kullandığı yardımcı kod
 - main.js          → Ana sitenin içerik yükleme mantığı
+- dj.js            → DJ profil sayfasının mantığı
 - admin.js         → Yönetim panelinin mantığı
 
 1) YAYINLAMA
@@ -33,20 +36,40 @@ content.json herhangi bir metin editörüyle de açılabilir; her hizmetin adı,
 fiyatı ve açıklaması, her DJ'nin sahne adı/unvan/tanıtımı ve iletişim
 bilgileri bu dosyada düz JSON olarak durur.
 
-4) DJ KADROSU HAKKINDA
-Şu an F.R.K.N-26 ve ISOTTO (fiyat listenizde adı geçen iki premium DJ) gerçek
-profille eklendi. Diğer 7 sanatçı için placeholder ("DJ 03"–"DJ 09") bırakıldı.
-DJ'lerin gerçek sahne adı, uzmanlık alanı ve kısa tanıtım yazısını gönderdiğinizde
-ya da admin panelden kendiniz girdiğinizde kadro tamamlanmış olur.
+4) DJ KADROSU VE PROFİL SAYFALARI
+9 sanatçı (F.R.K.N-26, ISOTTO, Seyido, İrem, Doğa, Özge, Nurkan, Osman, Yaprak)
+kadroya eklendi. Ana sayfadaki her DJ kartına tıklayınca o sanatçının kendi
+profil sayfası (dj.html) açılır: fotoğraf, unvan, tanıtım yazısı ve varsa
+sahne fotoğrafları galerisi gösterilir.
 
-5) İLETİŞİM/WHATSAPP
+FOTOĞRAF EKLEME
+- Hosting'inize (reponuza) bir "images" klasörü oluşturup DJ fotoğraflarını
+  buraya yükleyin (ör. images/seyido.jpg).
+- admin.html içinde ilgili DJ'nin "Profil fotoğrafı" kutusuna bu yolu yazın:
+  images/seyido.jpg
+- Aynı şekilde "Galeri görselleri" kutusuna, her satıra bir görsel yolu
+  yazarak birden fazla sahne fotoğrafı ekleyebilirsiniz.
+- Fotoğraf eklenmemiş bir DJ'de, kartta ve profil sayfasında otomatik olarak
+  sahne adının baş harfleri (ör. "SD") marka renginde gösterilir.
+
+Not: Bir DJ'nin sahne adını değiştirirseniz, o kişinin profil sayfası linki
+(dj.html?slug=...) de otomatik olarak yeniden oluşur. Aynı linki paylaştıysanız
+isim değişikliğinden sonra eski link çalışmayabilir.
+
+5) FİYATLARI GÖSTER / GİZLE
+Şu an sitede fiyatlar GİZLİ — hizmetler bölümünde sadece hizmet adı ve
+açıklaması görünüyor. admin.html → "Hizmetler ve Fiyatlar" panelindeki
+"Fiyatları sitede göster" kutucuğunu işaretleyip content.json'u indirip
+yeniden yüklerseniz fiyatlar tekrar görünür hale gelir. Fiyat verileri
+sistemde saklı kalmaya devam eder, sadece görünürlüğü kapatılmıştır.
+
+6) İLETİŞİM/WHATSAPP
 Header, hero ve CTA bölümlerindeki "Teklif Al" butonları content.json'daki
 telefon1 numarasına göre otomatik WhatsApp linki oluşturur. Teklif formu da
 doldurulduğunda WhatsApp'a yönlendirir — form verisi hiçbir yerde saklanmaz.
 
-6) SONRAKİ ADIMLAR (opsiyonel)
-- Gerçek DJ/etkinlik fotoğrafları eklemek isterseniz görselleri hosting'e
-  yükleyip content.json'a bir "foto" alanı eklenebilir (bu paket şu an
-  fotoğrafsız, marka renklerinden oluşan avatarlarla tasarlandı).
+7) SONRAKİ ADIMLAR (opsiyonel)
+- DJ'lerin gerçek fotoğrafları ve sahne görselleri eklendikçe kadro
+  görsel olarak da tamamlanmış olur.
 - Google Haritalar, Instagram beslemesi veya online rezervasyon takvimi gibi
   ek entegrasyonlar istenirse ayrıca eklenebilir.

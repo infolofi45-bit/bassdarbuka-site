@@ -17,6 +17,9 @@ function fillSimpleFields() {
   document.getElementById('in-p1').value = data.hakkimizda.paragraf1 || '';
   document.getElementById('in-p2').value = data.hakkimizda.paragraf2 || '';
   document.getElementById('in-pricenote').value = data.fiyatNotu || '';
+  if (!data.ayarlar) data.ayarlar = { fiyatlariGoster: false };
+  document.getElementById('in-showprices').checked = !!data.ayarlar.fiyatlariGoster;
+  document.getElementById('in-showprices').onchange = e => data.ayarlar.fiyatlariGoster = e.target.checked;
   document.getElementById('in-tel1').value = data.iletisim.telefon1 || '';
   document.getElementById('in-tel2').value = data.iletisim.telefon2 || '';
   document.getElementById('in-eposta').value = data.iletisim.eposta || '';
@@ -128,6 +131,7 @@ function renderDjs() {
   const wrap = document.getElementById('djList');
   wrap.innerHTML = '';
   data.djKadrosu.forEach((dj, i) => {
+    if (!dj.gorseller) dj.gorseller = [];
     const card = document.createElement('div');
     card.className = 'entry-card';
     card.innerHTML = `
@@ -140,9 +144,35 @@ function renderDjs() {
         <div class="field"><label>Unvan / uzmanlık</label><input type="text" value="${escapeAttr(dj.unvan)}" data-k="unvan"></div>
       </div>
       <div class="field"><label>Kısa tanıtım</label><textarea data-k="bio">${escapeHtml(dj.bio)}</textarea></div>
+      <div class="field">
+        <label>Profil fotoğrafı</label>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <div class="avatar-preview" data-preview>${dj.foto ? `<img src="${escapeAttr(dj.foto)}">` : escapeHtml(initials(dj.sahneAdi))}</div>
+          <input type="text" style="flex:1;" placeholder="ör. images/${slugify(dj.sahneAdi)}.jpg" value="${escapeAttr(dj.foto || '')}" data-k="foto">
+        </div>
+      </div>
+      <div class="field">
+        <label>Galeri görselleri <span class="hint" style="display:inline;">(her satıra bir görsel yolu)</span></label>
+        <textarea data-k="gorseller" placeholder="images/${slugify(dj.sahneAdi)}-1.jpg&#10;images/${slugify(dj.sahneAdi)}-2.jpg">${escapeHtml((dj.gorseller || []).join('\n'))}</textarea>
+      </div>
     `;
     card.querySelectorAll('[data-k]').forEach(inp => {
-      inp.oninput = () => { dj[inp.dataset.k] = inp.value; };
+      inp.oninput = () => {
+        const key = inp.dataset.k;
+        if (key === 'gorseller') {
+          dj.gorseller = inp.value.split('\n').map(s => s.trim()).filter(Boolean);
+        } else {
+          dj[key] = inp.value;
+          if (key === 'foto') {
+            const preview = card.querySelector('[data-preview]');
+            preview.innerHTML = inp.value ? `<img src="${escapeAttr(inp.value)}">` : escapeHtml(initials(dj.sahneAdi));
+          }
+          if (key === 'sahneAdi') {
+            const preview = card.querySelector('[data-preview]');
+            if (!dj.foto) preview.innerHTML = escapeHtml(initials(inp.value));
+          }
+        }
+      };
     });
     card.querySelector('.btn-remove').onclick = () => {
       data.djKadrosu.splice(i, 1);
@@ -152,7 +182,7 @@ function renderDjs() {
   });
 }
 document.getElementById('addDj').onclick = () => {
-  data.djKadrosu.push({ sahneAdi: 'Yeni DJ', unvan: '', bio: '' });
+  data.djKadrosu.push({ sahneAdi: 'Yeni DJ', unvan: '', bio: '', foto: '', gorseller: [] });
   renderDjs();
 };
 
@@ -165,7 +195,23 @@ function escapeAttr(str = '') {
 }
 
 /* ---------- Kaydet / İndir ---------- */
+function regenerateSlugs() {
+  const used = new Set();
+  data.djKadrosu.forEach(dj => {
+    let base = slugify(dj.sahneAdi) || 'dj';
+    let slug = base;
+    let n = 2;
+    while (used.has(slug)) {
+      slug = `${base}-${n}`;
+      n++;
+    }
+    used.add(slug);
+    dj.slug = slug;
+  });
+}
+
 function downloadJson() {
+  regenerateSlugs();
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
